@@ -42,3 +42,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: [deploy]
+    uses: bitcoindatalabs/.github/.github/workflows/indexnow-ping.yml@main
+    with:
+      host: "bitcoindatalabs.org"
+      sitemap_url: "https://bitcoindatalabs.org/bitcoin-mining-pools/sitemap.xml"
+      delay_seconds: 15
